@@ -1,0 +1,18 @@
+.layout {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.layout__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .layout__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

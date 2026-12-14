@@ -28,6 +28,7 @@ export const users: User[] = [alice, bob, lina];
 
 export const posts: Post[] = [
   {
+    kind: "text",
     id: "p-1",
     author: alice,
     content: "Premier post sur Chirpy !",
@@ -36,6 +37,7 @@ export const posts: Post[] = [
     comments: 3,
   },
   {
+    kind: "text",
     id: "p-2",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
@@ -44,6 +46,7 @@ export const posts: Post[] = [
     comments: 0,
   },
   {
+    kind: "text",
     id: "p-3",
     author: lina,
     content: "J’ai créé mon premier composant React !",
@@ -52,6 +55,7 @@ export const posts: Post[] = [
     comments: 2,
   },
   {
+    kind: "text",
     id: "p-4",
     author: alice,
     content: "Les props me permettent de réutiliser la même carte pour chaque post.",
@@ -60,9 +64,12 @@ export const posts: Post[] = [
     comments: 1,
   },
   {
+    kind: "image",
     id: "p-5",
+    imageUrl: `${import.meta.env.BASE_URL}images/paysage.png`,
+    imageAlt: "Deux sommets au bord d’un lac sous un ciel rose.",
     author: lina,
-    content: "Le fil Chirpy affiche maintenant cinq posts.",
+    content: "Mon premier post avec une image !",
     createdAt: "2026-12-14T10:20:00Z",
     likes: 5,
     comments: 0,

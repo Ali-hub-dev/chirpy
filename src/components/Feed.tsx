@@ -6,6 +6,10 @@ interface FeedProps {
 }
 
 export function Feed({ posts }: FeedProps) {
+  if (posts.length === 0) {
+    return <p>Aucun post pour l’instant.</p>;
+  }
+
   return (
     <section aria-label="Fil d’actualité">
       {posts.map((post) => (

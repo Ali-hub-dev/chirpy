@@ -5,7 +5,7 @@ interface PostActionsProps {
 
 export function PostActions({ likes, comments }: PostActionsProps) {
   return (
-    <div>
+    <div className="post-actions">
       <button type="button">J’aime ({likes})</button>
       <button type="button">Commentaires ({comments})</button>
     </div>

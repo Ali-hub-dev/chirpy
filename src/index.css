@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+  background: #f4f6fb;
+  color: #17213a;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+button {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #bac4e1;
+  border-radius: 0.5rem;
+  background: #eef1ff;
+  color: #262d70;
+  font: inherit;
+}

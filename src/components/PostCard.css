@@ -1,0 +1,24 @@
+.post-card {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #dbe1ef;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.post-header,
+.post-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.post-header p {
+  margin: 0;
+}
+
+.post-header time {
+  color: #48536d;
+  font-size: 0.875rem;
+}
