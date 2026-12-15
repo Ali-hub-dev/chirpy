@@ -1,5 +1,6 @@
 import type { Post } from "../types";
 import { PostCard } from "./PostCard";
+import "./Feed.css";
 
 interface FeedProps {
   posts: Post[];
@@ -7,11 +8,16 @@ interface FeedProps {
 
 export function Feed({ posts }: FeedProps) {
   if (posts.length === 0) {
-    return <p>Aucun post pour l’instant.</p>;
+    return (
+      <div className="feed-empty">
+        <p className="feed-empty__title">Aucun post pour l'instant</p>
+        <p className="feed-empty__text">Les nouveaux posts apparaîtront ici.</p>
+      </div>
+    );
   }
 
   return (
-    <section aria-label="Fil d’actualité">
+    <section className="feed" aria-label="Fil d'actualité">
       {posts.map((post) => (
         <PostCard key={post.id} post={post} />
       ))}

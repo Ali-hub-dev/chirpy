@@ -16,28 +16,51 @@ const bob: User = {
   bio: "Data engineer, café serré.",
 };
 
-const lina: User = {
+const chloe: User = {
   id: "u-3",
-  username: "lina",
-  displayName: "Lina Amrani",
+  username: "chloe",
+  displayName: "Chloé Nguyen",
   avatarUrl: "",
-  bio: "J’apprends React et TypeScript.",
+  bio: "UX designer. Les marges, c'est sacré.",
 };
 
-export const users: User[] = [alice, bob, lina];
+const david: User = {
+  id: "u-4",
+  username: "david",
+  displayName: "David Petit",
+  avatarUrl: "",
+  bio: "Étudiant M2 MBDS.",
+};
 
+export const users: User[] = [alice, bob, chloe, david];
+
+// Du plus récent au plus ancien, comme un vrai fil d'actualité.
 export const posts: Post[] = [
   {
-    kind: "text",
-    id: "p-1",
+    id: "p-5",
     author: alice,
-    content: "Premier post sur Chirpy !",
-    createdAt: "2026-12-14T08:30:00Z",
-    likes: 42,
-    comments: 3,
+    content: "Rappel : une key stable, pas l'index.",
+    createdAt: "2026-12-14T15:20:00Z",
+    likes: 12,
+    comments: 1,
   },
   {
-    kind: "text",
+    id: "p-4",
+    author: david,
+    content: "npm run build passe du premier coup. Je n'y crois pas.",
+    createdAt: "2026-12-14T13:05:00Z",
+    likes: 25,
+    comments: 5,
+  },
+  {
+    id: "p-3",
+    author: chloe,
+    content: "Un composant, une responsabilité. Le reste, c'est de la composition.",
+    createdAt: "2026-12-14T10:45:00Z",
+    likes: 18,
+    comments: 2,
+  },
+  {
     id: "p-2",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
@@ -46,32 +69,11 @@ export const posts: Post[] = [
     comments: 0,
   },
   {
-    kind: "text",
-    id: "p-3",
-    author: lina,
-    content: "J’ai créé mon premier composant React !",
-    createdAt: "2026-12-14T09:30:00Z",
-    likes: 12,
-    comments: 2,
-  },
-  {
-    kind: "text",
-    id: "p-4",
+    id: "p-1",
     author: alice,
-    content: "Les props me permettent de réutiliser la même carte pour chaque post.",
-    createdAt: "2026-12-14T10:00:00Z",
-    likes: 8,
-    comments: 1,
-  },
-  {
-    kind: "image",
-    id: "p-5",
-    imageUrl: `${import.meta.env.BASE_URL}images/paysage.png`,
-    imageAlt: "Deux sommets au bord d’un lac sous un ciel rose.",
-    author: lina,
-    content: "Mon premier post avec une image !",
-    createdAt: "2026-12-14T10:20:00Z",
-    likes: 5,
-    comments: 0,
+    content: "Premier post sur Chirpy !",
+    createdAt: "2026-12-14T08:30:00Z",
+    likes: 42,
+    comments: 3,
   },
 ];

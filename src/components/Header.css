@@ -1,14 +1,29 @@
-.site-header {
-  margin-bottom: 1.25rem;
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-.site-header h1 {
-  margin: 0;
-  color: #262d70;
-  font-size: 2.25rem;
+.header__logo {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #d63771, #3d4379);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 20px;
+  flex: none;
 }
 
-.site-header p {
-  margin: 0.2rem 0 0;
-  color: #48536d;
+.header__title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.header__tagline {
+  font-size: 14px;
+  color: var(--c-text-muted);
 }

@@ -1,13 +1,15 @@
 import { Feed } from "./components/Feed";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
-import { Suggestions } from "./components/Suggestions";
+import { SuggestionList } from "./components/SuggestionList";
 import { posts, users } from "./data/seed";
 
-export default function App() {
+function App() {
   return (
-    <Layout header={<Header />} sidebar={<Suggestions users={users} />}>
+    <Layout header={<Header />} sidebar={<SuggestionList users={users} />}>
       <Feed posts={posts} />
     </Layout>
   );
 }
+
+export default App;

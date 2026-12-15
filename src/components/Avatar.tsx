@@ -1,5 +1,5 @@
-import "./Avatar.css";
 import type { User } from "../types";
+import "./Avatar.css";
 
 interface AvatarProps {
   user: User;
@@ -11,11 +11,18 @@ export function Avatar({ user, size = 48 }: AvatarProps) {
     return <img className="avatar" src={user.avatarUrl} alt="" width={size} height={size} />;
   }
 
-  const initials = user.displayName.trim().split(/\s+/)
-    .slice(0, 2).map((word) => word.charAt(0)).join("").toUpperCase();
+  const initials = user.displayName
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2);
 
   return (
-    <span className="avatar avatar--initials" style={{ width: size, height: size }} aria-hidden="true">
+    <span
+      className="avatar avatar--initials"
+      style={{ width: size, height: size, fontSize: size * 0.38 }}
+      aria-hidden="true"
+    >
       {initials}
     </span>
   );
