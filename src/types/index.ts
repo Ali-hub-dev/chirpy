@@ -10,7 +10,8 @@ export interface Post {
   id: string;
   author: User;
   content: string;
-  createdAt: string; // date ISO 8601, ex. "2026-12-14T08:30:00Z"
+  createdAt: string;
   likes: number;
   comments: number;
+  likedByMe: boolean;
 }
