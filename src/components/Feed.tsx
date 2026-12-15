@@ -4,15 +4,22 @@ import "./Feed.css";
 
 interface FeedProps {
   posts: Post[];
+  searchText: string;
   onToggleLike: (postId: string) => void;
 }
 
-export function Feed({ posts, onToggleLike }: FeedProps) {
+export function Feed({ posts, searchText, onToggleLike }: FeedProps) {
   if (posts.length === 0) {
     return (
       <div className="feed-empty">
-        <p className="feed-empty__title">Aucun post pour l’instant</p>
-        <p className="feed-empty__text">Les nouveaux posts apparaîtront ici.</p>
+        <p className="feed-empty__title" role="status">
+          {searchText
+            ? `Aucun post ne contient « ${searchText} »`
+            : "Aucun post pour l’instant"}
+        </p>
+        {!searchText && (
+          <p className="feed-empty__text">Les nouveaux posts apparaîtront ici.</p>
+        )}
       </div>
     );
   }
