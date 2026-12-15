@@ -1,6 +1,7 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
+import { useId, useState } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
+import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
@@ -8,6 +9,7 @@ interface NewPostFormProps {
 }
 
 export function NewPostForm({ onCreate }: NewPostFormProps) {
+  const fieldId = useId();
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -17,10 +19,13 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     : remaining < 20
       ? "post-form__counter is-warning"
       : "post-form__counter";
+  const describedBy = [
+    `${fieldId}-hint`,
+    `${fieldId}-counter`,
+    error ? `${fieldId}-error` : null,
+  ].filter(Boolean).join(" ");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
+  function submitPost() {
     const result = PostSchema.safeParse({ content });
 
     if (!result.success) {
@@ -33,33 +38,48 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     setError(null);
   }
 
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    submitPost();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key !== "Enter" || (!event.ctrlKey && !event.metaKey) || event.nativeEvent.isComposing) {
+      return;
+    }
+
+    event.preventDefault();
+    if (!event.repeat && content.trim()) {
+      submitPost();
+    }
+  }
+
   return (
     <form className="post-form" onSubmit={handleSubmit} noValidate>
-      <label className="sr-only" htmlFor="new-post-content">
-        Contenu du post
-      </label>
-      <textarea
-        id="new-post-content"
-        name="content"
-        rows={3}
-        placeholder="Quoi de neuf ?"
-        value={content}
-        onChange={(event) => {
-          setContent(event.currentTarget.value);
-          setError(null);
-        }}
-        aria-invalid={error !== null}
-        aria-describedby={error ? "new-post-error new-post-counter" : "new-post-counter"}
-      />
-
-      {error && (
-        <p id="new-post-error" className="post-form__error" role="alert">
-          {error}
-        </p>
-      )}
+      <Field
+        htmlFor={fieldId}
+        label="Votre message"
+        hint={`${MAX_POST_LENGTH} caractères maximum. Ctrl + Entrée ou Cmd + Entrée pour poster.`}
+        error={error}
+      >
+        <textarea
+          id={fieldId}
+          name="content"
+          rows={3}
+          placeholder="Quoi de neuf ?"
+          value={content}
+          onChange={(event) => {
+            setContent(event.currentTarget.value);
+            setError(null);
+          }}
+          onKeyDown={handleKeyDown}
+          aria-invalid={error !== null}
+          aria-describedby={describedBy}
+        />
+      </Field>
 
       <div className="post-form__footer">
-        <span id="new-post-counter" className={counterClass}>
+        <span id={`${fieldId}-counter`} className={counterClass}>
           {remaining} caractères restants
         </span>
         <button className="btn btn--primary" type="submit" disabled={!content.trim()}>
