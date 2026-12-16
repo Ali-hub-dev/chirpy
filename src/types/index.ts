@@ -1,9 +1,10 @@
+// Ces types décrivent ce que renvoie l'API : la source de vérité est le backend.
 export interface User {
   id: string;
   username: string;
   displayName: string;
-  avatarUrl: string; // chaîne vide = pas d'image, on affiche les initiales
   bio: string;
+  createdAt: string;
 }
 
 export interface Post {
@@ -12,6 +13,6 @@ export interface Post {
   content: string;
   createdAt: string;
   likes: number;
-  comments: number;
   likedByMe: boolean;
+  favoritedByMe: boolean;
 }

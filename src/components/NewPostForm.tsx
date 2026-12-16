@@ -5,14 +5,17 @@ import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
-  onCreate: (content: string) => void;
+  onCreate: (content: string, onCreated: () => void) => void;
+  isPending: boolean;
+  serverError: string | null;
 }
 
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({ onCreate, isPending, serverError }: NewPostFormProps) {
   const fieldId = useId();
   const [content, setContent] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
+  const error = validationError ?? serverError;
   const remaining = MAX_POST_LENGTH - content.length;
   const counterClass = remaining < 0
     ? "post-form__counter is-over"
@@ -26,16 +29,18 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
   ].filter(Boolean).join(" ");
 
   function submitPost() {
+    if (isPending) return;
+
     const result = PostSchema.safeParse({ content });
 
     if (!result.success) {
-      setError(result.error.issues[0]?.message ?? "Contenu invalide");
+      setValidationError(result.error.issues[0]?.message ?? "Contenu invalide");
       return;
     }
 
-    onCreate(result.data.content);
-    setContent("");
-    setError(null);
+    setValidationError(null);
+    // Le texte n'est effacé que si le serveur a accepté le post.
+    onCreate(result.data.content, () => setContent(""));
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -68,9 +73,10 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
           rows={3}
           placeholder="Quoi de neuf ?"
           value={content}
+          readOnly={isPending}
           onChange={(event) => {
             setContent(event.currentTarget.value);
-            setError(null);
+            setValidationError(null);
           }}
           onKeyDown={handleKeyDown}
           aria-invalid={error !== null}
@@ -82,8 +88,8 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         <span id={`${fieldId}-counter`} className={counterClass}>
           {remaining} caractères restants
         </span>
-        <button className="btn btn--primary" type="submit" disabled={!content.trim()}>
-          Poster
+        <button className="btn btn--primary" type="submit" disabled={isPending || !content.trim()}>
+          {isPending ? "Envoi…" : "Poster"}
         </button>
       </div>
     </form>

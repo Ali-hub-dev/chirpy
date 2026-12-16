@@ -1,18 +1,20 @@
-import { CommentIcon, HeartIcon } from "./icons";
+import { BookmarkIcon, HeartIcon } from "./icons";
 import "./PostActions.css";
 
 interface PostActionsProps {
   likes: number;
-  comments: number;
   liked: boolean;
+  favorited: boolean;
   onToggleLike: () => void;
+  onToggleFavorite: () => void;
 }
 
 export function PostActions({
   likes,
-  comments,
   liked,
+  favorited,
   onToggleLike,
+  onToggleFavorite,
 }: PostActionsProps) {
   return (
     <div className="post-actions">
@@ -29,10 +31,11 @@ export function PostActions({
       <button
         type="button"
         className="post-actions__btn"
-        aria-label={`${comments} commentaires`}
+        aria-label="Favori"
+        aria-pressed={favorited}
+        onClick={onToggleFavorite}
       >
-        <CommentIcon />
-        <span>{comments}</span>
+        <BookmarkIcon />
       </button>
     </div>
   );

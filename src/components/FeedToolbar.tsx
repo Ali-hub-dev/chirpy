@@ -7,6 +7,8 @@ interface FeedToolbarProps {
   onQueryChange: (query: string) => void;
   sortMode: SortMode;
   onSortChange: (mode: SortMode) => void;
+  onlyFavorites: boolean;
+  onOnlyFavoritesChange: (onlyFavorites: boolean) => void;
 }
 
 export function FeedToolbar({
@@ -14,6 +16,8 @@ export function FeedToolbar({
   onQueryChange,
   sortMode,
   onSortChange,
+  onlyFavorites,
+  onOnlyFavoritesChange,
 }: FeedToolbarProps) {
   return (
     <div className="feed-toolbar">
@@ -46,6 +50,14 @@ export function FeedToolbar({
           Populaires
         </button>
       </div>
+      <button
+        type="button"
+        className="btn btn--outline btn--sm"
+        aria-pressed={onlyFavorites}
+        onClick={() => onOnlyFavoritesChange(!onlyFavorites)}
+      >
+        Favoris
+      </button>
     </div>
   );
 }

@@ -4,19 +4,32 @@ import "./Feed.css";
 
 interface FeedProps {
   posts: Post[];
+  currentUserId: string | undefined;
   searchText: string;
+  onlyFavorites: boolean;
   onToggleLike: (postId: string) => void;
-  onDelete: (postId: string) => void;
+  onToggleFavorite: (postId: string) => void;
 }
 
-export function Feed({ posts, searchText, onToggleLike, onDelete }: FeedProps) {
+export function Feed({
+  posts,
+  currentUserId,
+  searchText,
+  onlyFavorites,
+  onToggleLike,
+  onToggleFavorite,
+}: FeedProps) {
   if (posts.length === 0) {
+    const kind = onlyFavorites ? "favori" : "post";
+
     return (
       <div className="feed-empty">
         <p className="feed-empty__title" role="status">
-          {searchText ? `Aucun post ne contient « ${searchText} »` : "Aucun post pour l’instant"}
+          {searchText
+            ? `Aucun ${kind} ne contient « ${searchText} »`
+            : `Aucun ${kind} pour l’instant`}
         </p>
-        {!searchText && (
+        {!searchText && !onlyFavorites && (
           <p className="feed-empty__text">Les nouveaux posts apparaîtront ici.</p>
         )}
       </div>
@@ -29,8 +42,9 @@ export function Feed({ posts, searchText, onToggleLike, onDelete }: FeedProps) {
         <PostCard
           key={post.id}
           post={post}
+          isMine={post.author.id === currentUserId}
           onToggleLike={() => onToggleLike(post.id)}
-          onDelete={() => onDelete(post.id)}
+          onToggleFavorite={() => onToggleFavorite(post.id)}
         />
       ))}
     </section>

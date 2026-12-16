@@ -51,3 +51,9 @@
   white-space: pre-wrap; /* respecte les retours à la ligne saisis */
   overflow-wrap: anywhere; /* coupe les URL et mots très longs */
 }
+
+/* --- Modifier / Supprimer : seulement sur mes posts --- */
+.post-card__owner {
+  display: flex;
+  gap: var(--space-2);
+}

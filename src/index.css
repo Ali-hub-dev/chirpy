@@ -208,3 +208,9 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Erreur renvoyée par le serveur */
+.error-message {
+  color: var(--c-error);
+  font-size: 14px;
+}
