@@ -1,12 +1,13 @@
 const API_URL = import.meta.env.VITE_API_URL;
-const DEV_TOKEN = import.meta.env.VITE_DEV_TOKEN; // temporaire : remplacé au jour 4
+export const TOKEN_KEY = "chirpy.token";
 
 export async function apiFetch(path: string, options: RequestInit = {}): Promise<Response> {
+  const token = localStorage.getItem(TOKEN_KEY); // lu à chaque appel, pas une fois au chargement
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...(DEV_TOKEN ? { Authorization: `Bearer ${DEV_TOKEN}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
   });
@@ -16,3 +17,4 @@ export async function apiFetch(path: string, options: RequestInit = {}): Promise
   }
   return res;
 }
+
