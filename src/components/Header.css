@@ -14,6 +14,7 @@
   color: #ffffff;
   font-weight: 600;
   font-size: 20px;
+  text-decoration: none;
   flex: none;
 }
 
@@ -23,7 +24,26 @@
   line-height: 1.2;
 }
 
-.header__tagline {
-  font-size: 14px;
+/* Navigation, poussée à droite */
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.header__nav a {
   color: var(--c-text-muted);
+  text-decoration: none;
+}
+
+.header__nav a:hover,
+.header__nav a.active {
+  color: var(--c-primary);
+}
+
+.header__nav a.active {
+  font-weight: 600;
 }

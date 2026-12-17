@@ -17,6 +17,13 @@
   list-style: none;
 }
 
+.suggestions__count {
+  margin-top: var(--space-3);
+  padding: 0 var(--space-5);
+  font-size: 14px;
+  color: var(--c-text-muted);
+}
+
 /* --- UserRow --- */
 .user-row {
   display: flex;
@@ -40,8 +47,14 @@
 }
 
 .user-row__name {
+  color: inherit;
   font-weight: 500;
   font-size: 15px;
+  text-decoration: none;
+}
+
+.user-row__name:hover {
+  text-decoration: underline;
 }
 
 .user-row__handle {

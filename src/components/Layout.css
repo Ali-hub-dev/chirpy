@@ -35,6 +35,20 @@
   align-self: start;
 }
 
+/* Pages sans barre latérale : une seule colonne centrée */
+.layout--single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "main";
+}
+
+.layout--single .layout__main {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -43,6 +57,12 @@
       "main"
       "sidebar";
     padding: 0 var(--space-4) var(--space-5);
+  }
+
+  .layout--single {
+    grid-template-areas:
+      "header"
+      "main";
   }
 
   .layout__sidebar {

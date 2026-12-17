@@ -214,3 +214,14 @@ select {
   color: var(--c-error);
   font-size: 14px;
 }
+
+/* Message d'attente ou d'erreur à la place d'une page */
+.feed-status {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+.feed-status a {
+  color: var(--c-primary);
+}

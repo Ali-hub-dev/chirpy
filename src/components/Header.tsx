@@ -1,20 +1,27 @@
+import { Link, NavLink } from "react-router";
+import { useAuth } from "../context/AuthContext";
 import "./Header.css";
 
-interface HeaderProps {
-  followedCount: number;
-}
+export function Header() {
+  const { user, logout } = useAuth();
 
-export function Header({ followedCount }: HeaderProps) {
   return (
     <div className="header">
-      <span className="header__logo" aria-hidden="true">C</span>
-      <div>
-        <h1 className="header__title">Chirpy</h1>
-        <p className="header__tagline">Le réseau social qui tient en 5 jours.</p>
-        <p className="header__tagline" aria-live="polite">
-          Vous suivez {followedCount} {followedCount === 1 ? "compte" : "comptes"}
-        </p>
-      </div>
+      <Link to="/feed" className="header__logo" aria-label="Chirpy, accueil">C</Link>
+      <h1 className="header__title">Chirpy</h1>
+      <nav className="header__nav" aria-label="Navigation principale">
+        {user ? (
+          <>
+            <NavLink to="/feed">Fil</NavLink>
+            <NavLink to={`/profile/${user.username}`}>@{user.username}</NavLink>
+            <button type="button" className="btn btn--outline btn--sm" onClick={logout}>
+              Déconnexion
+            </button>
+          </>
+        ) : (
+          <NavLink to="/login">Connexion</NavLink>
+        )}
+      </nav>
     </div>
   );
 }

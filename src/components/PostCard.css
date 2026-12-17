@@ -37,7 +37,14 @@
 }
 
 .post-card__name {
+  align-self: flex-start;
+  color: inherit;
   font-weight: 500;
+  text-decoration: none;
+}
+
+.post-card__name:hover {
+  text-decoration: underline;
 }
 
 .post-card__sub {
